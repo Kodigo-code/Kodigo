@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111d">
+<meta name="description" content="Kodigo — web development, graphics design, teaching and digital marketing for brands that want to grow online.">
+<title>Kodigo | Digital Creative</title>
+
+  <meta property="og:title" content="Kodigo | Digital Creative">
+<meta property="og:description" content="Web development, design, teaching & digital marketing.">
+<meta property="og:image" content="https://yoursite.com/og-image.jpg">
+<meta property="og:url" content="https://yoursite.com">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+<style>
+:root {
+  --bg:#050b13;
+  --panel:#0d2233;
+  --cyan:#6ce8f2;
+  --blue:#638cff;
+  --violet:#a78bfa;
+  --mint:#8bf5cf;
+  --white:#f5fbff;
+  --muted:#a6bac7;
+  --line:rgba(166,220,239,.15);
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.7;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(circle at 15% 10%,#17415b,transparent 40%),
+    radial-gradient(circle at 85% 20%,#29204d,transparent 40%),
+    linear-gradient(145deg,#07111d,#091a2a,#080d1b);
+}
+
+a { color:inherit; text-decoration:none; }
+
+button,input,textarea { font:inherit; }
+
+.container {
+  width:min(1160px,calc(100% - 40px));
+  margin:auto;
+}
+
+section { padding:100px 0; }
+
+h1,h2,h3 {
+  font-family:'Space Grotesk',sans-serif;
+  line-height:1.15;
+}
+
+h1 { font-size:clamp(2.8rem,7vw,6rem); }
+
+h2 { font-size:clamp(2rem,4vw,3.5rem); }
+
+p { color:var(--muted); }
+
+.gradient {
+  background:linear-gradient(90deg,var(--white),var(--cyan),var(--violet));
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-size:.8rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-weight:bold;
+}
+
+.glass {
+  background:rgba(15,35,52,.7);
+  border:1px solid var(--line);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-radius:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,.2);
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 24px;
+  border-radius:50px;
+  font-weight:bold;
+  transition:.3s;
+  cursor:pointer;
+}
+
+.btn-primary {
+  background:linear-gradient(110deg,var(--cyan),var(--mint));
+  color:#06151d;
+}
+
+.btn-secondary {
+  border:1px solid var(--line);
+  color:white;
+}
+
+.btn:hover { transform:translateY(-4px); }
+
+/* RAIN ANIMATION */
+
+.rain {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.drop {
+  position:absolute;
+  top:-100px;
+  width:1px;
+  height:65px;
+  background:linear-gradient(transparent,var(--cyan),transparent);
+  opacity:.4;
+  animation:rainfall 9s linear infinite;
+}
+
+.drop:nth-child(1){left:10%;animation-delay:-2s}
+.drop:nth-child(2){left:25%;animation-delay:-5s}
+.drop:nth-child(3){left:40%;animation-delay:-7s}
+.drop:nth-child(4){left:60%;animation-delay:-3s}
+.drop:nth-child(5){left:75%;animation-delay:-6s}
+.drop:nth-child(6){left:90%;animation-delay:-1s}
+
+@keyframes rainfall {
+  to { transform:translate(20px,120vh); }
+}
+
+/* HEADER */
+
+header {
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  background:rgba(5,11,19,.85);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav {
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.3rem;
+  font-weight:bold;
+}
+
+.logo span { color:var(--cyan); }
+
+.nav-links {
+  display:flex;
+  gap:22px;
+  align-items:center;
+}
+
+.nav-links a {
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+.nav-links a:hover { color:var(--cyan); }
+
+.menu {
+  display:none;
+  background:none;
+  color:white;
+  border:1px solid var(--line);
+  padding:10px;
+  border-radius:10px;
+}
+
+/* HERO */
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding-top:120px;
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:40px;
+  align-items:center;
+}
+
+.hero h1 { margin:20px 0; }
+
+.hero p {
+  max-width:600px;
+  font-size:1.1rem;
+}
+
+.hero-actions {
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+.hero-art {
+  min-height:350px;
+  display:grid;
+  place-items:center;
+}
+
+/* KODIGO HERO WORKSPACE ILLUSTRATION */
+
+.hero-art {
+  min-height:350px;
+  display:grid;
+  place-items:center;
+  overflow:visible;
+}
+
+.workspace-scene {
+  width:100%;
+  max-width:440px;
+  height:340px;
+  position:relative;
+  perspective:1000px;
+  animation:workspaceFloat 6s ease-in-out infinite;
+}
+
+@keyframes workspaceFloat {
+  50% { transform:translateY(-9px); }
+}
+
+/* FLOATING BROWSER */
+
+.scene-browser {
+  position:absolute;
+  width:43%;
+  height:125px;
+  top:12px;
+  right:1%;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:13px;
+  background:rgba(16,35,59,.85);
+  backdrop-filter:blur(12px);
+  box-shadow:0 15px 40px rgba(0,0,0,.3);
+  transform:rotate(7deg);
+  z-index:1;
+}
+
+.browser-top,
+.laptop-browser-bar {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:9px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.browser-top span,
+.laptop-browser-bar span {
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#6ce8f2;
+}
+
+.browser-top span:nth-child(2),
+.laptop-browser-bar span:nth-child(2) {
+  background:#9b8cff;
+}
+
+.browser-top span:nth-child(3),
+.laptop-browser-bar span:nth-child(3) {
+  background:#f2a6c8;
+}
+
+.browser-content {
+  padding:12px;
+}
+
+.browser-line {
+  height:5px;
+  width:75%;
+  border-radius:5px;
+  background:rgba(108,232,242,.7);
+  margin-bottom:7px;
+}
+
+.browser-line.short {
+  width:45%;
+  background:rgba(255,255,255,.25);
+}
+
+.browser-block {
+  width:55%;
+  height:28px;
+  border-radius:5px;
+  background:linear-gradient(120deg,rgba(108,232,242,.35),rgba(139,92,246,.4));
+}
+
+/* LAPTOP */
+
+.scene-laptop {
+  position:absolute;
+  width:82%;
+  left:9%;
+  bottom:45px;
+  z-index:3;
+  filter:drop-shadow(0 22px 25px rgba(0,0,0,.4));
+}
+
+.laptop-screen {
+  padding:9px;
+  border:2px solid #53677f;
+  border-bottom:5px solid #273b55;
+  border-radius:14px 14px 7px 7px;
+  background:linear-gradient(145deg,#263d58,#0a1728);
+  box-shadow:0 0 28px rgba(108,232,242,.13);
+}
+
+.laptop-browser-bar {
+  padding:4px 3px 8px;
+}
+
+.laptop-browser-bar span {
+  width:5px;
+  height:5px;
+}
+
+.address-bar {
+  height:8px;
+  flex:1;
+  margin-left:7px;
+  border-radius:5px;
+  background:rgba(255,255,255,.09);
+}
+
+.website-preview {
+  min-height:145px;
+  padding:12px;
+  border-radius:5px;
+  background:linear-gradient(145deg,#10243a,#10172e);
+  overflow:hidden;
+}
+
+.preview-nav {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:22px;
+}
+
+.preview-nav span {
+  width:20px;
+  height:4px;
+  border-radius:5px;
+  background:rgba(255,255,255,.3);
+}
+
+.preview-nav .preview-logo {
+  width:35px;
+  height:7px;
+  margin-right:auto;
+  background:#6ce8f2;
+}
+
+.preview-main {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.preview-copy {
+  width:58%;
+}
+
+.preview-heading {
+  width:90%;
+  height:9px;
+  margin-bottom:6px;
+  border-radius:4px;
+  background:#eaf5ff;
+}
+
+.preview-heading.accent {
+  width:70%;
+  background:linear-gradient(90deg,#6ce8f2,#9b8cff);
+}
+
+.preview-text {
+  width:85%;
+  height:4px;
+  margin-top:7px;
+  border-radius:4px;
+  background:rgba(255,255,255,.3);
+}
+
+.preview-text.short {
+  width:55%;
+}
+
+.preview-button {
+  width:48px;
+  height:13px;
+  margin-top:12px;
+  border-radius:4px;
+  background:#6ce8f2;
+}
+
+.preview-art {
+  width:34%;
+  height:82px;
+  position:relative;
+  border-radius:9px;
+  background:linear-gradient(145deg,rgba(108,232,242,.2),rgba(139,92,246,.25));
+}
+
+.preview-circle {
+  position:absolute;
+  width:43px;
+  height:43px;
+  top:12px;
+  left:12px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6ce8f2,#7770d9);
+  box-shadow:0 0 20px rgba(108,232,242,.3);
+}
+
+.preview-square {
+  position:absolute;
+  width:22px;
+  height:22px;
+  right:7px;
+  bottom:7px;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:5px;
+  transform:rotate(15deg);
+}
+
+.laptop-base {
+  width:112%;
+  height:10px;
+  margin-left:-6%;
+  border-radius:2px 2px 12px 12px;
+  background:linear-gradient(90deg,#526780,#b0c0d1,#526780);
+  box-shadow:0 7px 12px rgba(0,0,0,.3);
+}
+
+/* FLOATING DESIGN CARDS */
+
+.scene-card {
+  position:absolute;
+  z-index:4;
+  padding:11px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:11px;
+  background:rgba(15,31,52,.88);
+  backdrop-filter:blur(12px);
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+
+.scene-card-left {
+  left:0;
+  bottom:105px;
+  width:105px;
+  transform:rotate(-9deg);
+}
+
+.scene-card-right {
+  right:0;
+  bottom:75px;
+  width:115px;
+  transform:rotate(7deg);
+}
+
+.card-label {
+  display:block;
+  margin-bottom:9px;
+  color:#9eafc5;
+  font-size:8px;
+  letter-spacing:1.2px;
+}
+
+.card-design {
+  display:flex;
+  gap:5px;
+}
+
+.card-design i {
+  display:block;
+  width:22px;
+  height:28px;
+  border-radius:5px;
+  background:linear-gradient(145deg,#6ce8f2,#4779a8);
+}
+
+.card-design i:nth-child(2) {
+  background:linear-gradient(145deg,#a78bfa,#6953b5);
+}
+
+.card-design i:nth-child(3) {
+  background:linear-gradient(145deg,#f3a6d2,#a75c9e);
+}
+
+.card-palette {
+  display:flex;
+  gap:6px;
+}
+
+.card-palette i {
+  display:block;
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  background:#6ce8f2;
+}
+
+.card-palette i:nth-child(2) {
+  background:#8b5cf6;
+}
+
+.card-palette i:nth-child(3) {
+  background:#f3a6d2;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:50px;
+  align-items:center;
+}
+
+
+.about-art {
+  min-height: 360px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(0, 229, 255, .18), transparent 35%),
+    radial-gradient(circle at 20% 85%, rgba(139, 92, 246, .2), transparent 40%),
+    rgba(255,255,255,.04);
+}
+
+.about-art-top,
+.about-art-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.about-art-top {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #aebbd0;
+}
+
+.about-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #00e5ff;
+  box-shadow: 0 0 15px #00e5ff;
+}
+
+.about-art-main h3 {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+  margin: 16px 0;
+  color: #fff;
+}
+
+.about-art-main h3 span {
+  color: #00e5ff;
+}
+
+.about-art-bottom {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 18px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #aebbd0;
+}
+
+
+.about-copy p { margin-top:18px; }
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:30px;
+}
+
+.stat { padding:15px; }
+
+.stat strong {
+  display:block;
+  color:var(--cyan);
+  font-size:1.5rem;
+}
+
+/* SERVICES */
+
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-top:40px;
+}
+
+.service {
+  padding:25px;
+  transition:.3s;
+}
+
+.service:hover {
+  transform:translateY(-8px);
+  border-color:var(--cyan);
+}
+
+.service-icon {
+  font-size:2rem;
+  color:var(--cyan);
+  margin-bottom:20px;
+}
+
+.service p { margin-top:12px; }
+
+/* PORTFOLIO */
+
+.filters {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:30px 0;
+}
+
+.filter-btn {
+  border:1px solid var(--line);
+  color:var(--muted);
+  background:transparent;
+  border-radius:50px;
+  padding:10px 20px;
+  cursor:pointer;
+}
+
+.filter-btn[aria-pressed="true"] {
+  background:var(--cyan);
+  color:#06151d;
+}
+
+.projects {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.project { overflow:hidden; }
+
+.project[hidden] { display:none; }
+
+.project-art {
+  aspect-ratio:1.5;
+  display:grid;
+  place-items:center;
+  font-size:2rem;
+  font-family:'Space Grotesk';
+  color:var(--cyan);
+  background:linear-gradient(135deg,#17415b,#25204d);
+}
+
+.project-info { padding:22px; }
+
+.project-info p { margin-top:10px; }
+
+  
+/* PROJECT DETAIL PAGES */
+
+.project-card {
+  width: 100%;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: transform .25s, border-color .25s;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  transform: translateY(-7px);
+  border-color: var(--cyan);
+  outline: none;
+}
+
+.project-card .project-info {
+  display: block;
+}
+
+.project-open {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--cyan);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+#project-reader {
+  min-height: 100vh;
+  padding: 110px 0 80px;
+}
+
+body.project-mode main > section:not(#project-reader),
+body.project-mode footer {
+  display: none !important;
+}
+
+.project-detail {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.back-to-work {
+  display: inline-block;
+  padding: 11px 20px;
+  margin-bottom: 35px;
+  background: transparent;
+  color: var(--cyan);
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+.project-detail h1 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  margin: 15px 0;
+}
+
+.project-detail .detail-intro {
+  color: var(--white);
+  font-size: 1.15rem;
+  margin: 18px 0 30px;
+}
+
+.project-detail h2 {
+  font-size: 1.5rem;
+  margin: 35px 0 12px;
+}
+
+.project-detail p {
+  margin: 12px 0;
+}
+
+.project-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.project-meta div {
+  padding: 16px;
+}
+
+.project-meta strong {
+  display: block;
+  color: var(--cyan);
+  margin-bottom: 5px;
+}
+
+.showcase {
+  min-height: 300px;
+  padding: 25px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #102d43, #211d42);
+  display: grid;
+  place-items: center;
+  margin: 28px 0;
+}
+
+.browser-mock {
+  width: min(100%, 650px);
+  background: #f7f7fb;
+  color: #182235;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px #0005;
+}
+
+.browser-top {
+  padding: 10px 14px;
+  background: #e8edf4;
+  color: #5a6474;
+  font-size: .75rem;
+}
+
+.browser-body {
+  padding: 30px;
+  min-height: 210px;
+  background: linear-gradient(130deg, #f6f4ff, #e2f7f7);
+}
+
+.browser-body small {
+  color: #4b6680;
+  letter-spacing: 2px;
+}
+
+.browser-body h3 {
+  color: #17253a;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  margin: 12px 0;
+}
+
+.browser-body p {
+  color: #526174;
+  max-width: 420px;
+}
+
+.mock-cta {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 9px 16px;
+  background: #152d49;
+  color: white;
+  border-radius: 30px;
+  font-size: .8rem;
+}
+
+.brand-board {
+  width: min(100%, 620px);
+  padding: 28px;
+  background: #f5efe5;
+  color: #20251f;
+  border-radius: 14px;
+}
+
+.brand-board .brand-name {
+  font-family: Georgia, serif;
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  letter-spacing: 5px;
+  text-align: center;
+  padding: 24px 0;
+}
+
+.brand-board .brand-sub {
+  text-align: center;
+  letter-spacing: 3px;
+  font-size: .65rem;
+}
+
+.swatches {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 25px 0 12px;
+}
+
+.swatch {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.brand-board p {
+  color: #555;
+  text-align: center;
+  font-size: .85rem;
+}
+
+.lesson-board {
+  width: min(100%, 620px);
+  background: #f7fbff;
+  color: #1c2b3a;
+  padding: 28px;
+  border-radius: 14px;
+}
+
+.lesson-board .lesson-tag {
+  color: #168b9a;
+  font-size: .72rem;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.lesson-board h3 {
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  margin: 10px 0;
+  color: #142b40;
+}
+
+.lesson-code {
+  background: #102235;
+  color: #b9f4e5;
+  border-radius: 10px;
+  padding: 18px;
+  font: .85rem/1.8 monospace;
+  white-space: pre-wrap;
+  margin: 18px 0;
+}
+
+.campaign-board {
+  width: min(100%, 620px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.campaign-tile {
+  min-height: 190px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(145deg, #f08b9c, #773e71);
+}
+
+.campaign-tile:nth-child(2) {
+  background: linear-gradient(145deg, #f5c878, #b65d42);
+}
+
+.campaign-tile:nth-child(3) {
+  background: linear-gradient(145deg, #244d53, #92b6a1);
+}
+
+.campaign-tile:nth-child(4) {
+  background: linear-gradient(145deg, #27253d, #7b78b8);
+}
+
+.campaign-tile strong {
+  font: 600 1.35rem 'Space Grotesk', sans-serif;
+}
+
+.campaign-tile small {
+  letter-spacing: 2px;
+  font-size: .65rem;
+}
+
+.concept-note {
+  padding: 14px 17px;
+  border-left: 3px solid var(--violet);
+  background: rgba(167,139,250,.08);
+  border-radius: 0 10px 10px 0;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+@media(max-width:700px) {
+  .project-meta {
+    grid-template-columns: 1fr;
+  }
+
+  #project-reader {
+    padding: 85px 0 60px;
+  }
+
+  .showcase {
+    padding: 14px;
+    min-height: 250px;
+  }
+
+  .browser-body {
+    padding: 22px;
+  }
+
+  .campaign-board {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .campaign-tile {
+    min-height: 150px;
+    padding: 14px;
+  }
+}
+
+/* TESTIMONIALS */
+
+.testimonials {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:40px;
+}
+
+.quote { padding:25px; }
+
+.quote p { margin:15px 0; }
+
+/* BLOG */
+
+.blog-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:40px;
+}
+
+.blog-card { overflow:hidden; }
+
+.blog-art {
+  min-height:160px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#17415b,#25204d);
+  color:var(--cyan);
+  font-size:2rem;
+}
+
+.blog-info { padding:22px; }
+
+.blog-info p { margin-top:10px; }
+  
+[hidden] {
+  display: none !important;
+}
+
+.read-article {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--cyan);
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.read-article:hover {
+  color: var(--violet);
+}
+
+#article-reader {
+  padding: 100px 0;
+}
+  
+/* FULL-SCREEN ARTICLE READING MODE */
+
+body.article-mode main > section:not(#article-reader),
+body.article-mode footer {
+  display: none !important;
+}
+
+/* Keep article content clear of the fixed navigation */
+#article-reader {
+  min-height: 100vh;
+  padding: 110px 0 70px;
+}
+
+#blog {
+  scroll-margin-top: 90px;
+}
+
+
+.back-to-blog {
+  display: inline-block;
+  padding: 11px 20px;
+  margin-bottom: 45px;
+  background: transparent;
+  color: var(--cyan);
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+.full-article {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.full-article h1 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  margin: 20px 0;
+}
+
+.full-article h2 {
+  font-size: 1.6rem;
+  margin: 40px 0 12px;
+}
+
+.full-article p {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+
+.full-article .article-intro {
+  color: var(--white);
+  font-size: 1.2rem;
+  margin-bottom: 35px;
+}
+
+@media(max-width:700px) {
+  #article-reader {
+    padding: 75px 0;
+  }
+
+  .full-article h1 {
+    font-size: 2.2rem;
+  }
+
+  .full-article h2 {
+    font-size: 1.35rem;
+  }
+
+  .full-article p {
+    font-size: 1rem;
+  }
+}
+
+
+/* CONTACT */
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+.contact-form { padding:30px; }
+
+.field { margin-bottom:18px; }
+
+.field label {
+  display:block;
+  margin-bottom:8px;
+}
+
+.field input,.field textarea {
+  width:100%;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#071522;
+  color:white;
+}
+
+.field textarea {
+  min-height:140px;
+  resize:vertical;
+}
+
+.contact-form button { border:none; }
+
+.form-status {
+  margin-top:12px;
+  font-size:.85rem;
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid var(--line);
+  padding:35px 0;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .services-grid { grid-template-columns:repeat(2,1fr); }
+  .nav-links { gap:12px; }
+}
+
+@media(max-width:700px) {
+  section { padding:75px 0; }
+
+  .menu { display:block; }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    width:100%;
+    padding:20px;
+    background:#071522;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .nav-links.open { display:flex; }
+
+  .hero-grid,.about-grid,.contact-grid {
+    grid-template-columns:1fr;
+  }
+
+  .hero-art { min-height:240px; }
+
+  .orb { width:220px; }
+
+  .projects,.testimonials,.blog-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:420px) {
+  .services-grid { grid-template-columns:1fr; }
+  .stats { gap:6px; }
+  .stat { padding:10px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+  .rain { display:none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="rain" aria-hidden="true">
+  <i class="drop"></i><i class="drop"></i>
+  <i class="drop"></i><i class="drop"></i>
+  <i class="drop"></i><i class="drop"></i>
+</div>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">Kodigo<span>.</span></a>
+    <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<span class="eyebrow">Web Developer & Designer</span>
+<h1>I build websites that <span class="gradient">grow brands.</span></h1>
+<p>I build websites, design graphics, teach digital skills, and help businesses grow their online presence.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#work">Explore My Work ↗</a>
+<a class="btn btn-secondary" href="#contact">Let's Talk</a>
+</div>
+</div>
+  
+<div class="hero-art">
+  <div class="workspace-scene">
+
+    <!-- Floating browser window -->
+    <div class="scene-browser">
+      <div class="browser-top">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="browser-content">
+        <div class="browser-line"></div>
+        <div class="browser-line short"></div>
+        <div class="browser-block"></div>
+      </div>
+    </div>
+
+    <!-- Main laptop -->
+    <div class="scene-laptop">
+      <div class="laptop-screen">
+        <div class="laptop-browser-bar">
+          <span></span><span></span><span></span>
+          <div class="address-bar"></div>
+        </div>
+
+        <div class="website-preview">
+          <div class="preview-nav">
+            <span class="preview-logo"></span>
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="preview-main">
+            <div class="preview-copy">
+              <div class="preview-heading"></div>
+              <div class="preview-heading accent"></div>
+              <div class="preview-text"></div>
+              <div class="preview-text short"></div>
+              <div class="preview-button"></div>
+            </div>
+
+            <div class="preview-art">
+              <div class="preview-circle"></div>
+              <div class="preview-square"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="laptop-base"></div>
+    </div>
+
+    <!-- Floating design cards -->
+    <div class="scene-card scene-card-left">
+      <span class="card-label">DESIGN</span>
+      <div class="card-design">
+        <i></i><i></i><i></i>
+      </div>
+    </div>
+
+    <div class="scene-card scene-card-right">
+      <span class="card-label">CREATIVE IDEAS</span>
+      <div class="card-palette">
+        <i></i><i></i><i></i>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+</section>
+
+
+<section id="about">
+  <div class="container about-grid">
+
+   <div class="about-art glass">
+  <div class="about-art-top">
+    <span>MY CREATIVE SPACE</span>
+    <span class="about-dot"></span>
+  </div>
+
+  <div class="about-art-main">
+    <span class="about-small">THINK. CREATE. CONNECT.</span>
+    <h3>Curiosity fuels<br>my <span>creativity.</span></h3>
+  </div>
+
+  <div class="about-art-bottom">
+    <span>WEB DEVELOPMENT</span>
+    <span>DESIGN</span>
+    <span>CREATIVE THINKING</span>
+  </div>
+</div>
+
+    <div class="about-copy">
+
+      <span class="eyebrow">About Me</span>
+
+      <h2>
+        Many skills.
+        <span class="gradient">One passion.</span>
+      </h2>
+
+      <p>
+        I'm passionate about technology, creativity and
+        digital communication. I enjoy building websites,
+        exploring design, working with digital marketing
+        and helping others learn along the way.
+      </p>
+
+      <p>
+        I believe there's always something new to discover.
+        Whether I'm creating something, solving a problem
+        or sharing knowledge, I enjoy turning ideas into
+        something meaningful.
+      </p>
+
+      <div class="stats">
+
+        <div class="stat glass">
+          <strong>05+</strong>
+          <span>Years Experience</span>
+        </div>
+
+        <div class="stat glass">
+          <strong>45+</strong>
+          <span>Projects Completed</span>
+        </div>
+
+        <div class="stat glass">
+          <strong>30+</strong>
+          <span>Students Taught</span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="services">
+<div class="container">
+<span class="eyebrow">What I Do</span>
+<h2>My creative <span class="gradient">services.</span></h2>
+<div class="services-grid">
+<article class="service glass">
+<div class="service-icon">⌘</div>
+<h3>Web Development</h3>
+<p>I build websites that look good, work smoothly and are easy to use.</p>
+</article>
+<article class="service glass">
+<div class="service-icon">✳</div>
+<h3>Graphics Design</h3>
+<p>Helping people and businesses communicate through good design.</p>
+</article>
+<article class="service glass">
+<div class="service-icon">▤</div>
+<h3>Teaching</h3>
+<p>Sharing what I know and helping others get better at what they do.</p>
+</article>
+<article class="service glass">
+<div class="service-icon">↗</div>
+<h3>Digital Marketing</h3>
+<p>Helping brands stay active online and get the attention they deserve.</p>
+</article>
+</div>
+</div>
+</section>
+
+
+<section id="work">
+  <div class="container">
+
+    <span class="eyebrow">Selected Work</span>
+
+    <h2>Ideas brought <span class="gradient">to life.</span></h2>
+
+    <p style="max-width:650px;margin-top:14px;">
+      A selection of my web, design, teaching and digital marketing work.
+      Open a project to see the thinking behind it.
+    </p>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+      <button class="filter-btn" data-filter="design" aria-pressed="false">Design</button>
+      <button class="filter-btn" data-filter="teaching" aria-pressed="false">Teaching</button>
+      <button class="filter-btn" data-filter="marketing" aria-pressed="false">Marketing</button>
+    </div>
+
+    <div class="projects" id="projects">
+
+      <!-- PROJECT 1: WEB DEVELOPMENT -->
+      <button type="button"
+        class="project project-card glass"
+        data-category="web"
+        data-project="project-web">
+
+        <div class="project-art">WEB / 01</div>
+
+        <span class="project-info">
+          <h3>Website Design & Development</h3>
+          <p>A website project I designed and built.</p>
+          <span class="project-open">Explore project ↗</span>
+        </span>
+      </button>
+
+      <!-- PROJECT 2: GRAPHIC DESIGN -->
+      <button type="button"
+        class="project project-card glass"
+        data-category="design"
+        data-project="project-design">
+
+        <div class="project-art">NŌVA / IDENTITY</div>
+
+        <span class="project-info">
+          <h3>Nōva Brand Identity</h3>
+          <p>A self-initiated visual identity concept.</p>
+          <span class="project-open">Explore project ↗</span>
+        </span>
+      </button>
+
+      <!-- PROJECT 3: TEACHING -->
+      <button type="button"
+        class="project project-card glass"
+        data-category="teaching"
+        data-project="project-teaching">
+
+        <div class="project-art">CODE / FROM ZERO</div>
+
+        <span class="project-info">
+          <h3>Code From Zero</h3>
+          <p>A beginner-friendly web development lesson concept.</p>
+          <span class="project-open">Explore project ↗</span>
+        </span>
+      </button>
+
+      <!-- PROJECT 4: DIGITAL MARKETING -->
+      <button type="button"
+        class="project project-card glass"
+        data-category="marketing"
+        data-project="project-marketing">
+
+        <div class="project-art">LUMA / CAMPAIGN</div>
+
+        <span class="project-info">
+          <h3>Luma Social Campaign</h3>
+          <p>A sample social media launch campaign.</p>
+          <span class="project-open">Explore project ↗</span>
+        </span>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- INDIVIDUAL PROJECT DETAIL PAGES -->
+
+<section id="project-reader" hidden>
+  <div class="container">
+
+    <button type="button" class="back-to-work" id="backToWork">
+      ← Back to Selected Work
+    </button>
+
+    <!-- WEB DEVELOPMENT PROJECT -->
+    <article class="project-detail" id="project-web" hidden>
+
+      <span class="eyebrow">WEB DEVELOPMENT · PERSONAL PROJECT</span>
+
+      <h1>Website Design <span class="gradient">& Development.</span></h1>
+
+      <p class="detail-intro">
+        A website I designed and built, bringing together layout,
+        visual styling and interactive elements.
+      </p>
+
+      <div class="showcase">
+        <div class="browser-mock">
+          <div class="browser-top">
+            ● &nbsp; ● &nbsp; ● &nbsp; Your website preview
+          </div>
+
+          <div class="browser-body">
+            <small>YOUR WEBSITE PROJECT</small>
+            <h3>Your work, presented online.</h3>
+            <p>
+              Replace this temporary preview with a screenshot
+              of the website you actually created.
+            </p>
+            <span class="mock-cta">Your website</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-meta">
+        <div class="glass">
+          <strong>Project type</strong>
+          Website development
+        </div>
+
+        <div class="glass">
+          <strong>My role</strong>
+          Design & development
+        </div>
+
+        <div class="glass">
+          <strong>Tools</strong>
+          HTML, CSS & JavaScript
+        </div>
+      </div>
+
+      <h2>About the project</h2>
+
+      <p>
+        This is the real website project you mentioned.
+        Add a short explanation of who the website was for,
+        what it needed to do, and the parts you personally created.
+      </p>
+
+      <div class="concept-note">
+        Before publishing: replace the sample preview above with
+        a screenshot of your actual website, and update this
+        description with the project's real name and details.
+      </div>
+
+    </article>
+
+
+    <!-- GRAPHIC DESIGN PROJECT -->
+    <article class="project-detail" id="project-design" hidden>
+
+      <span class="eyebrow">GRAPHIC DESIGN · SELF-INITIATED CONCEPT</span>
+
+      <h1>Nōva <span class="gradient">Brand Identity.</span></h1>
+
+      <p class="detail-intro">
+        A visual identity concept for a fictional modern lifestyle brand,
+        built around calm confidence, clarity and a warm editorial feel.
+      </p>
+
+      <div class="showcase">
+        <div class="brand-board">
+
+          <div class="brand-sub">A MODERN LIFESTYLE CONCEPT</div>
+
+          <div class="brand-name">NŌVA</div>
+
+          <p>Thoughtfully made. Naturally you.</p>
+
+          <div class="swatches">
+            <span class="swatch" style="background:#263d35"></span>
+            <span class="swatch" style="background:#d9a879"></span>
+            <span class="swatch" style="background:#eee5d7"></span>
+            <span class="swatch" style="background:#9b7868"></span>
+          </div>
+
+          <p>Concept palette · Forest · Sand · Cream · Clay</p>
+
+        </div>
+      </div>
+
+      <div class="project-meta">
+        <div class="glass">
+          <strong>Project type</strong>
+          Brand identity concept
+        </div>
+
+        <div class="glass">
+          <strong>Focus</strong>
+          Visual direction & layout
+        </div>
+
+        <div class="glass">
+          <strong>Deliverables</strong>
+          Logo direction, palette, brand mood
+        </div>
+      </div>
+
+      <h2>The idea</h2>
+
+      <p>
+        The goal was to create a brand that feels recognisable
+        without being visually noisy. The wordmark, muted colour
+        palette and generous spacing work together to create
+        a consistent visual direction.
+      </p>
+
+      <p class="concept-note">
+        This is an original practice concept created for this portfolio,
+        not commissioned client work. You can develop it further by
+        creating a finished logo and real promotional graphics.
+      </p>
+
+    </article>
+
+
+    <!-- TEACHING PROJECT -->
+    <article class="project-detail" id="project-teaching" hidden>
+
+      <span class="eyebrow">TEACHING · SELF-INITIATED CONCEPT</span>
+
+      <h1>Code From <span class="gradient">Zero.</span></h1>
+
+      <p class="detail-intro">
+        A simple lesson concept designed to help someone who has
+        never coded understand how HTML gives a webpage its structure.
+      </p>
+
+      <div class="showcase">
+        <div class="lesson-board">
+
+          <span class="lesson-tag">LESSON 01 · HTML BASICS</span>
+
+          <h3>Your first webpage starts here.</h3>
+
+          <p>
+            HTML gives content its meaning and structure.
+            Start with a heading, a paragraph and a link.
+          </p>
+
+          <div class="lesson-code">
+&lt;h1&gt;Hello, world!&lt;/h1&gt;
+&lt;p&gt;I'm learning HTML.&lt;/p&gt;
+&lt;a href="#"&gt;Learn more&lt;/a&gt;
+          </div>
+
+          <p>
+            <strong>Try it:</strong>
+            Change the heading and write a paragraph about yourself.
+          </p>
+
+        </div>
+      </div>
+
+      <div class="project-meta">
+        <div class="glass">
+          <strong>Project type</strong>
+          Learning resource concept
+        </div>
+
+        <div class="glass">
+          <strong>Audience</strong>
+          Complete beginners
+        </div>
+
+        <div class="glass">
+          <strong>Focus</strong>
+          HTML fundamentals
+        </div>
+      </div>
+
+      <h2>How I would teach it</h2>
+
+      <p>
+        Break the topic into small steps, show a short example,
+        explain what each line does, then give the learner a tiny
+        task to complete independently. The aim is to make the
+        first step feel approachable.
+      </p>
+
+      <p class="concept-note">
+        This is a sample teaching resource concept. It demonstrates
+        a lesson format; it does not claim that a class has already
+        been taught or that students have completed it.
+      </p>
+
+    </article>
+
+
+    <!-- DIGITAL MARKETING PROJECT -->
+    <article class="project-detail" id="project-marketing" hidden>
+
+      <span class="eyebrow">DIGITAL MARKETING · SELF-INITIATED CONCEPT</span>
+
+      <h1>Luma Social <span class="gradient">Launch.</span></h1>
+
+      <p class="detail-intro">
+        A sample social media launch campaign for a fictional skincare
+        brand, planned to introduce the brand and encourage people
+        to explore its products.
+      </p>
+
+      <div class="showcase">
+        <div class="campaign-board">
+
+          <div class="campaign-tile">
+            <small>POST 01 · TEASER</small>
+            <strong>Something good is glowing.</strong>
+            <small>LUMA SKIN</small>
+          </div>
+
+          <div class="campaign-tile">
+            <small>POST 02 · INTRO</small>
+            <strong>Meet your new daily ritual.</strong>
+            <small>GLOW, GENTLY.</small>
+          </div>
+
+          <div class="campaign-tile">
+            <small>POST 03 · BENEFIT</small>
+            <strong>Simple care. Feel-good skin.</strong>
+            <small>MADE FOR YOUR ROUTINE</small>
+          </div>
+
+          <div class="campaign-tile">
+            <small>POST 04 · CTA</small>
+            <strong>Your glow story starts here.</strong>
+            <small>DISCOVER LUMA</small>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="project-meta">
+        <div class="glass">
+          <strong>Project type</strong>
+          Campaign concept
+        </div>
+
+        <div class="glass">
+          <strong>Channel</strong>
+          Social media
+        </div>
+
+        <div class="glass">
+          <strong>Content</strong>
+          Teaser, introduction, benefit, call to action
+        </div>
+      </div>
+
+      <h2>Campaign approach</h2>
+
+      <p>
+        The sequence moves from curiosity to introduction,
+        then communicates a simple product benefit before
+        inviting the audience to take action. A consistent
+        colour direction helps the posts feel like one campaign.
+      </p>
+
+      <p class="concept-note">
+        Luma is a fictional brand created for this portfolio concept.
+        No real campaign results, audience growth or sales are being claimed.
+      </p>
+
+    </article>
+
+  </div>
+</section>
+
+
+<section id="testimonials">
+<div class="container">
+<span class="eyebrow">Testimonials</span>
+<h2>Notes from <span class="gradient">people i've worked with</span></h2>
+<div class="testimonials">
+<article class="quote glass"><h3>“</h3><p>My site finally works properly on phones. That alone was worth it</p><strong>David O.</strong></article>
+<article class="quote glass"><h3>“</h3><p>What I liked most was how everything was explained without making it unnecessarily complicated</p><strong>Tomi</strong></article>
+<article class="quote glass"><h3>“</h3><p>I loved the creativity behind the work.</p><strong>Riley K.</strong></article>
+</div>
+</div>
+</section>
+
+
+<section id="blog">
+  <div class="container">
+
+    <span class="eyebrow">FROM MY DESK</span>
+
+    <h2>Things I've been <span class="gradient">thinking about.</span></h2>
+
+    <div class="blog-grid">
+
+      <!-- ARTICLE 1 -->
+      <article class="blog-card glass">
+        <div class="blog-art">01 / WEB</div>
+
+        <div class="blog-info">
+          <h3>Your Website Looks Good. But Does It Actually Work?</h3>
+
+          <p>A good website is about more than just how it looks. Here's what makes the difference.</p>
+
+          <a href="#article-reader" class="read-article" data-article="post-web">
+            Read Article →
+          </a>
+        </div>
+      </article>
+
+      <!-- ARTICLE 2 -->
+      <article class="blog-card glass">
+        <div class="blog-art">02 / DESIGN</div>
+
+        <div class="blog-info">
+          <h3>Not Every Design Needs to Be Loud!</h3>
+
+          <p>Why a good design should do more than just catch someone's attention.</p>
+
+          <a href="#article-reader" class="read-article" data-article="post-design">
+            Read Article →
+          </a>
+        </div>
+      </article>
+
+      <!-- ARTICLE 3 -->
+      <article class="blog-card glass">
+        <div class="blog-art">03 / LEARN</div>
+
+        <div class="blog-info">
+          <h3>Nobody Talks Enough About the Frustrating Part of Learning to Code</h3>
+
+          <p>Why getting your hands dirty and trying things yourself is worth it.</p>
+
+          <a href="#article-reader" class="read-article" data-article="post-learn">
+            Read Article →
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+
+<section id="article-reader" hidden>
+  <div class="container">
+
+    <button type="button" class="back-to-blog" id="backToBlog">
+      ← Back to Blog
+    </button>
+
+    <!-- ARTICLE 1 -->
+    <article class="full-article" id="post-web" hidden>
+
+      <span class="eyebrow">WEB DEVELOPMENT</span>
+
+      <h1>Your Website Looks Good. But Does It Actually Work?</h1>
+
+      <p class="article-intro">
+        I've come across websites that look absolutely beautiful.
+        Great colours, lovely fonts, smooth animations and everything
+        seems to be in the right place. But then you try to use them,
+        and suddenly things get frustrating.
+      </p>
+
+      <p>
+        A button doesn't take you anywhere. The menu is confusing.
+        You spend five minutes looking for a simple piece of information.
+        And on your phone? Well, that's another story.
+      </p>
+
+      <p>
+        It got me thinking about something: are we sometimes so focused
+        on making websites look impressive that we forget the people
+        who actually have to use them?
+      </p>
+
+      <h2>Looking good is only half the job</h2>
+
+      <p>
+        Don't get me wrong. I love a good-looking website. I enjoy
+        experimenting with colours, layouts, typography and all those
+        little details that make a design feel complete.
+      </p>
+
+      <p>
+        But design should do more than impress someone for the first
+        five seconds. It should help them understand where they are,
+        what they're looking at and what they can do next.
+      </p>
+
+      <p>
+        If someone visits your website looking for your services,
+        they shouldn't have to solve a puzzle before finding them.
+      </p>
+
+      <h2>Think about the person using it</h2>
+
+      <p>
+        One thing I try to keep in mind when building websites is
+        that not everyone thinks the way I do. Something that feels
+        obvious to the person who built a website might be completely
+        confusing to someone visiting it for the first time.
+      </p>
+
+      <p>
+        That's why simple navigation, readable text, useful buttons
+        and clear information matter so much.
+      </p>
+
+      <h2>And please, don't forget mobile users</h2>
+
+      <p>
+        This one is especially important. A website might look amazing
+        on a laptop, but that doesn't mean the job is done.
+      </p>
+
+      <p>
+        People use their phones to browse, shop, read, learn and
+        discover businesses every day. If your website becomes
+        difficult to navigate on a smaller screen, you're making
+        the experience harder than it needs to be.
+      </p>
+
+      <h2>So, what makes a website great?</h2>
+
+      <p>
+        For me, it's when everything works together. The design
+        catches your attention, the content makes sense, the
+        navigation feels natural and you can actually do what
+        you came there to do.
+      </p>
+
+      <p>
+        I would rather build a website that genuinely helps someone
+        than one that only looks impressive in a screenshot.
+        Ideally, we get to do both.
+      </p>
+
+      <p>
+        <strong>That's the kind of web experience I believe in.</strong>
+      </p>
+
+    </article>
+
+
+    <!-- ARTICLE 2 -->
+    <article class="full-article" id="post-design" hidden>
+
+      <span class="eyebrow">GRAPHIC DESIGN</span>
+
+      <h1>Not Every Design Needs to Be Loud</h1>
+
+      <p class="article-intro">
+        Sometimes I look at a design and feel like everything is
+        competing for attention. Bright colours, five different
+        fonts, multiple shapes, shadows everywhere and text
+        fighting for space. And somehow, the actual message gets lost.
+      </p>
+
+      <p>
+        I understand the temptation. When you're designing something,
+        you want people to notice it. You want it to stand out.
+        You want that reaction that says, "Wow, this looks good."
+      </p>
+
+      <p>
+        But I've come to appreciate something else: a design doesn't
+        always have to shout to be noticed.
+      </p>
+
+      <h2>Sometimes, less really is more</h2>
+
+      <p>
+        There's something satisfying about a design where everything
+        has room to breathe. A good font, a thoughtful colour choice,
+        enough spacing and a clear message can do a lot more than
+        adding another decorative element.
+      </p>
+
+      <p>
+        Empty space isn't necessarily wasted space. Sometimes it's
+        exactly what allows the important parts of a design to stand out.
+      </p>
+
+      <h2>Give every element a reason to be there</h2>
+
+      <p>
+        One question I like to consider when working on a design is:
+        does this element actually add something?
+      </p>
+
+      <p>
+        Does that extra font improve the message? Does that shape
+        help the composition? Is that colour serving a purpose,
+        or am I just adding it because the space feels empty?
+      </p>
+
+      <p>
+        Not every space needs to be filled. Not every idea needs
+        to appear in the same design.
+      </p>
+
+      <h2>Design is also about how people feel</h2>
+
+      <p>
+        A good design can make a brand feel trustworthy, make
+        information easier to understand or simply make someone
+        stop scrolling for a moment.
+      </p>
+
+      <p>
+        That's what makes design interesting to me. It's not
+        just about arranging things until they look attractive.
+        It's about making decisions that communicate something.
+      </p>
+
+      <h2>Learn when to stop</h2>
+
+      <p>
+        I think one of the hardest parts of designing can be
+        knowing when you're done. Sometimes you keep adjusting
+        things because you feel like something is missing,
+        even when the design already works.
+      </p>
+
+      <p>
+        And sometimes the best improvement you can make is
+        removing something.
+      </p>
+
+      <p>
+        <strong>
+          A design doesn't have to be complicated to be memorable.
+          Sometimes clarity is the most beautiful thing you can create.
+        </strong>
+      </p>
+
+    </article>
+
+
+    <!-- ARTICLE 3 -->
+    <article class="full-article" id="post-learn" hidden>
+
+      <span class="eyebrow">LEARNING & GROWTH</span>
+
+      <h1>Nobody Talks Enough About the Frustrating Part of Learning to Code</h1>
+
+      <p class="article-intro">
+        Learning to code sounds exciting until your code refuses
+        to work, you've checked the same line twenty times and
+        somehow the problem is still there.
+      </p>
+
+      <p>
+        You watch a tutorial, follow every instruction and everything
+        works perfectly on someone else's screen. Then you try it
+        yourself, and suddenly you're dealing with errors you didn't
+        even know existed.
+      </p>
+
+      <p>
+        If you've experienced that, trust me, you're not alone.
+      </p>
+
+      <h2>The beginning can be confusing</h2>
+
+      <p>
+        There's HTML, CSS, JavaScript, functions, variables,
+        selectors and a whole lot of new words to understand.
+        At first, it can feel like everyone else knows something
+        you somehow missed.
+      </p>
+
+      <p>
+        You might even start questioning whether you're good
+        enough to learn it.
+      </p>
+
+      <p>
+        But learning something technical takes time. You don't
+        suddenly understand everything because you watched
+        one video or completed one lesson.
+      </p>
+
+      <h2>Sometimes, the smallest wins matter</h2>
+
+      <p>
+        Maybe you finally understand how to centre an element.
+        Maybe your navigation menu works for the first time.
+        Maybe you fix an error that had been annoying you all afternoon.
+      </p>
+
+      <p>
+        They might seem like small things, but they matter.
+        Every little problem you solve adds to what you know.
+      </p>
+
+      <h2>Stop being afraid of making mistakes</h2>
+
+      <p>
+        I've found that one of the most useful things you can
+        do when learning is experiment. Change something.
+        Break something. Try to understand why it stopped working.
+        Then find a way to fix it.
+      </p>
+
+      <p>
+        Of course, tutorials are helpful, and there's nothing
+        wrong with asking for help. But there's a difference
+        between watching someone build something and actually
+        getting your hands dirty yourself.
+      </p>
+
+      <p>
+        You learn differently when you're the one figuring
+        things out.
+      </p>
+
+      <h2>Build something, even if it's imperfect</h2>
+
+      <p>
+        Don't wait until you know every HTML tag or understand
+        every JavaScript concept before starting a project.
+      </p>
+
+      <p>
+        Build a simple portfolio. Create a landing page.
+        Experiment with a contact form. Make something small
+        that gives you a reason to practise.
+      </p>
+
+      <p>
+        Your first attempt doesn't have to be amazing.
+        It just has to exist.
+      </p>
+
+      <h2>You're allowed to be a beginner</h2>
+
+      <p>
+        I think we sometimes put unnecessary pressure on ourselves
+        to become good at something quickly. We see people building
+        impressive projects and forget that they also had to start
+        somewhere.
+      </p>
+
+      <p>
+        Give yourself room to learn. Ask questions, make mistakes,
+        try again and celebrate the things you're beginning to understand.
+      </p>
+
+      <p>
+        <strong>
+          You don't need to know everything to start building.
+          Sometimes building is exactly how you learn.
+        </strong>
+      </p>
+
+    </article>
+
+  </div>
+</section>
+
+
+<section id="contact">
+<div class="container contact-grid">
+<div>
+<span class="eyebrow">Get In Touch</span>
+<h2>Let's create something <span class="gradient">amazing.</span></h2>
+<p>Have a project, collaboration or learning opportunity? I'd love to hear from you.</p>
+</div>
+<form class="contact-form glass" id="contactForm"
+      action="https://formsubmit.co/k0dig02027@gmail.com" method="POST">
+  <input type="hidden" name="_subject" value="New portfolio enquiry">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+  <input type="text" name="_honey" style="display:none">
+<div class="field">
+<label for="name">Your Name</label>
+<input id="name" name="name" required maxlength="100" autocomplete="name">
+</div>
+<div class="field">
+<label for="email">Your Email</label>
+<input id="email" name="email" type="email" required autocomplete="email">
+</div>
+<div class="field">
+<label for="subject">Subject</label>
+<input id="subject" name="subject" required maxlength="140">
+</div>
+<div class="field">
+<label for="message">Your Message</label>
+<textarea id="message" name="message" required minlength="10" maxlength="3000"></textarea>
+</div>
+<button class="btn btn-primary" type="submit">Send Message ↗</button>
+<p class="form-status" id="formStatus" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<p>© <span id="year"></span> Kodigo. Built with intention.</p>
+<a href="#home">Back to top ↑</a>
+</div>
+</footer>
+  
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // MOBILE MENU
+  const menu = document.getElementById("menu");
+  const nav = document.getElementById("nav");
+
+  if (menu && nav) {
+    menu.addEventListener("click", function () {
+      const isOpen = menu.getAttribute("aria-expanded") === "true";
+
+      menu.setAttribute("aria-expanded", String(!isOpen));
+      nav.classList.toggle("open", !isOpen);
+    });
+
+    nav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        nav.classList.remove("open");
+        menu.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        nav.classList.remove("open");
+        menu.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  // PORTFOLIO FILTERS
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const projects = document.querySelectorAll(".project");
+
+  filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const selectedFilter = button.dataset.filter;
+
+      // Update active filter button
+      filterButtons.forEach(function (btn) {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+
+      // Show matching projects
+      projects.forEach(function (project) {
+        const category = project.dataset.category;
+
+        if (
+          selectedFilter === "all" ||
+          category === selectedFilter
+        ) {
+          project.hidden = false;
+        } else {
+          project.hidden = true;
+        }
+      });
+    });
+  });
+  
+  
+// PROJECT DETAIL PAGE NAVIGATION
+
+const projectCards = document.querySelectorAll(
+  ".project-card[data-project]"
+);
+
+const projectReader = document.getElementById("project-reader");
+const backToWork = document.getElementById("backToWork");
+const projectDetails = document.querySelectorAll(".project-detail");
+const workSection = document.getElementById("work");
+
+function openProject(projectId) {
+  const selectedProject = document.getElementById(projectId);
+
+  if (
+    !selectedProject ||
+    !selectedProject.classList.contains("project-detail")
+  ) {
+    return;
+  }
+
+  projectDetails.forEach(function(project) {
+    project.hidden = true;
+  });
+
+  selectedProject.hidden = false;
+
+  workSection.hidden = true;
+  projectReader.hidden = false;
+
+  document.body.classList.add("project-mode");
+
+  history.pushState(
+    { project: projectId },
+    "",
+    "#" + projectId
+  );
+
+  window.scrollTo(0, 0);
+}
+
+// OPEN PROJECT WHEN A CARD IS CLICKED
+
+projectCards.forEach(function(card) {
+  card.addEventListener("click", function() {
+    openProject(card.dataset.project);
+  });
+});
+
+// BACK TO SELECTED WORK
+
+backToWork.addEventListener("click", function() {
+  document.body.classList.remove("project-mode");
+
+  projectReader.hidden = true;
+  workSection.hidden = false;
+
+  history.pushState(
+    { section: "work" },
+    "",
+    "#work"
+  );
+
+  workSection.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
+
+// BLOG ARTICLE NAVIGATION
+
+const blogSection = document.getElementById("blog");
+const articleReader = document.getElementById("article-reader");
+const backToBlog = document.getElementById("backToBlog");
+const blogLinks = document.querySelectorAll(".read-article");
+const blogArticles = document.querySelectorAll(".full-article");
+
+// OPEN A SELECTED ARTICLE
+function openArticle(articleId) {
+  const selectedArticle = document.getElementById(articleId);
+
+  if (!selectedArticle || !selectedArticle.classList.contains("full-article")) {
+    return;
+  }
+
+  // Hide all articles first
+  blogArticles.forEach(function(article) {
+    article.hidden = true;
+  });
+
+  // Show only the selected article
+  selectedArticle.hidden = false;
+
+  // Activate full-screen reading mode
+  document.body.classList.add("article-mode");
+
+  blogSection.hidden = true;
+  articleReader.hidden = false;
+
+  // Update browser URL
+  history.pushState({ article: articleId }, "", "#" + articleId);
+
+  // Start reading from the article, not the old page position
+  window.scrollTo(0, 0);
+}
+
+// CLICK READ ARTICLE
+blogLinks.forEach(function(link) {
+  link.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    const articleId = this.dataset.article;
+    openArticle(articleId);
+  });
+});
+
+// BACK TO BLOG
+backToBlog.addEventListener("click", function() {
+
+  document.body.classList.remove("article-mode");
+
+  articleReader.hidden = true;
+  blogSection.hidden = false;
+
+  history.pushState({ section: "blog" }, "", "#blog");
+
+  blogSection.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
+
+// DEEP LINK — open article if page loads with #post-...
+const initialHash = window.location.hash.replace("#", "");
+const initialArticle = document.getElementById(initialHash);
+
+if (initialArticle && initialArticle.classList.contains("full-article")) {
+  openArticle(initialHash);
+}
+  
+// BROWSER BACK AND FORWARD BUTTONS
+// BROWSER BACK AND FORWARD BUTTONS
+window.addEventListener("popstate", function() {
+
+  const articleId = window.location.hash.replace("#", "");
+
+  // CHECK IF THE USER IS RETURNING TO A PROJECT
+  const selectedProject = document.getElementById(articleId);
+
+  if (
+    selectedProject &&
+    selectedProject.classList.contains("project-detail")
+  ) {
+    projectDetails.forEach(function(project) {
+      project.hidden = project.id !== articleId;
+    });
+
+    document.body.classList.add("project-mode");
+    document.body.classList.remove("article-mode");
+
+    workSection.hidden = true;
+    projectReader.hidden = false;
+    articleReader.hidden = true;
+
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  // IF IT IS NOT A PROJECT, CONTINUE TO THE BLOG ARTICLE CODE
+  if (document.body.classList.contains("project-mode")) {
+    document.body.classList.remove("project-mode");
+    projectReader.hidden = true;
+    workSection.hidden = false;
+  }
+
+  const selectedArticle = document.getElementById(articleId);
+
+  if (selectedArticle && selectedArticle.classList.contains("full-article")) {
+
+    blogArticles.forEach(function(article) {
+      article.hidden = article.id !== articleId;
+    });
+
+    document.body.classList.add("article-mode");
+
+    blogSection.hidden = true;
+    articleReader.hidden = false;
+
+    window.scrollTo(0, 0);
+
+  } else {
+
+    document.body.classList.remove("article-mode");
+
+    articleReader.hidden = true;
+    blogSection.hidden = false;
+
+    if (articleId === "blog") {
+      blogSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  }
+});
+
+
+  // CONTACT FORM — FormSubmit
+  const contactForm = document.getElementById("contactForm");
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!contactForm.reportValidity()) return;
+
+      const status = document.getElementById("formStatus");
+      status.textContent = "Sending…";
+
+      fetch(contactForm.action, {
+        method: "POST",
+        body: new FormData(contactForm),
+        headers: { "Accept": "application/json" }
+      })
+      .then(function (response) {
+        if (response.ok) {
+          status.textContent = "Message sent! I'll reply soon. ✅";
+          contactForm.reset();
+        } else {
+          status.textContent = "Something went wrong. Please email me directly.";
+        }
+      })
+      .catch(function () {
+        status.textContent = "Network error. Please email me directly.";
+      });
+    });
+  }
+
+  // AUTOMATIC FOOTER YEAR
+  const year = document.getElementById("year");
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+});
+</script>
+
+</body>
+</html>
