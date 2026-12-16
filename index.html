@@ -2728,14 +2728,14 @@ window.addEventListener("popstate", function() {
       })
       .then(function (response) {
         if (response.ok) {
-          status.textContent = "Message sent! I'll reply soon. ✅";
+          status.innerHTML = '<i class="fa-solid fa-circle-check"></i> Message sent! I’ll reply soon.';
           contactForm.reset();
         } else {
-          status.textContent = "Something went wrong. Please email me directly.";
+          status.textContent = "We couldn't send your message. Please try again in a moment.";
         }
       })
       .catch(function () {
-        status.textContent = "Network error. Please email me directly.";
+        status.textContent = "Connection issue. Please check your internet and try again.";
       });
     });
   }
