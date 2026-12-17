@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   
 <style>
 :root {
@@ -2719,7 +2720,7 @@ window.addEventListener("popstate", function() {
       if (!contactForm.reportValidity()) return;
 
       const status = document.getElementById("formStatus");
-      status.textContent = "Sending…";
+      status.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending your message…';
 
       fetch(contactForm.action, {
         method: "POST",
@@ -2728,7 +2729,7 @@ window.addEventListener("popstate", function() {
       })
       .then(function (response) {
         if (response.ok) {
-          status.innerHTML = '<i class="fa-solid fa-circle-check"></i> Message sent! I’ll reply soon.';
+          status.innerHTML = '<i class="fa-solid fa-circle-check"></i> Thanks for reaching out. I’ll be in touch soon.';
           contactForm.reset();
         } else {
           status.textContent = "We couldn't send your message. Please try again in a moment.";
